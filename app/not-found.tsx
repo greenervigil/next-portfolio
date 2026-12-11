@@ -178,37 +178,40 @@ export default function NotFound() {
 
           {/* Navigation Options */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
-            <Link href="/">
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 text-black font-orbitron tracking-wider border border-cyan-400 shadow-lg shadow-cyan-400/25 hover:shadow-cyan-400/50 transition-all duration-300 group"
-              >
+            <Button
+              size="lg"
+              className="bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 text-black font-orbitron tracking-wider border border-cyan-400 shadow-lg shadow-cyan-400/25 hover:shadow-cyan-400/50 transition-all duration-300 group"
+              asChild
+            >
+              <Link href="/">
                 <Home className="mr-2 h-4 w-4 group-hover:animate-pulse" />
                 RETURN_HOME
-              </Button>
-            </Link>
+              </Link>
+            </Button>
 
-            <Link href="/#projects">
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-orange-400 text-orange-400 hover:bg-orange-400/10 font-orbitron tracking-wider shadow-lg shadow-orange-400/25 hover:shadow-orange-400/50 transition-all duration-300 group"
-              >
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-orange-400 text-orange-400 hover:bg-orange-400/10 font-orbitron tracking-wider shadow-lg shadow-orange-400/25 hover:shadow-orange-400/50 transition-all duration-300 group"
+              asChild
+            >
+              <Link href="/#projects">
                 <Search className="mr-2 h-4 w-4 group-hover:animate-pulse" />
                 EXPLORE_PROJECTS
-              </Button>
-            </Link>
+              </Link>
+            </Button>
 
-            <Link href="/#contact">
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 font-orbitron tracking-wider shadow-lg shadow-cyan-400/25 hover:shadow-cyan-400/50 transition-all duration-300 group"
-              >
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 font-orbitron tracking-wider shadow-lg shadow-cyan-400/25 hover:shadow-cyan-400/50 transition-all duration-300 group"
+              asChild
+            >
+              <Link href="/#contact">
                 <Zap className="mr-2 h-4 w-4 group-hover:animate-pulse" />
                 CONTACT_ADMIN
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
 
           {/* Back Navigation */}

@@ -181,13 +181,6 @@ export function Contact() {
 
   return (
     <section id="contact" className="py-20 relative" aria-labelledby="contact-heading">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-orange-400 text-black px-4 py-2 rounded z-50 font-orbitron tracking-wider"
-      >
-        Skip to main content
-      </a>
-
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-4xl mx-auto">
           <header className="text-center mb-12 sm:mb-16">
@@ -277,42 +270,44 @@ export function Contact() {
                     </h4>
                     <nav aria-labelledby="social-networks-heading">
                       <div className="flex flex-wrap gap-3 sm:gap-4">
-                        <Link
-                          href="https://www.linkedin.com/in/danieljvigil"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="Connect with Daniel on LinkedIn (opens in new tab)"
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="border-cyan-400/50 text-cyan-400 hover:bg-cyan-400/10 hover:border-cyan-400 transition-all duration-300 group flex-1 sm:flex-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-black bg-transparent"
+                          asChild
                         >
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="border-cyan-400/50 text-cyan-400 hover:bg-cyan-400/10 hover:border-cyan-400 transition-all duration-300 group flex-1 sm:flex-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-black bg-transparent"
+                          <Link
+                            href="https://www.linkedin.com/in/danieljvigil"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Connect with Daniel on LinkedIn (opens in new tab)"
                           >
                             <Linkedin
                               className="h-3 w-3 sm:h-4 sm:w-4 group-hover:scale-110 transition-transform mr-2"
                               aria-hidden="true"
                             />
                             <span className="text-xs sm:text-sm font-orbitron">LINKEDIN</span>
-                          </Button>
-                        </Link>
-                        <Link
-                          href="https://github.com/greenervigil"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="View Daniel's GitHub profile (opens in new tab)"
+                          </Link>
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="border-orange-400/50 text-orange-400 hover:bg-orange-400/10 hover:border-orange-400 transition-all duration-300 group flex-1 sm:flex-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 focus:ring-offset-black bg-transparent"
+                          asChild
                         >
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="border-orange-400/50 text-orange-400 hover:bg-orange-400/10 hover:border-orange-400 transition-all duration-300 group flex-1 sm:flex-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 focus:ring-offset-black bg-transparent"
+                          <Link
+                            href="https://github.com/greenervigil"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="View Daniel's GitHub profile (opens in new tab)"
                           >
                             <Github
                               className="h-3 w-3 sm:h-4 sm:w-4 group-hover:scale-110 transition-transform mr-2"
                               aria-hidden="true"
                             />
                             <span className="text-xs sm:text-sm font-orbitron">GITHUB</span>
-                          </Button>
-                        </Link>
+                          </Link>
+                        </Button>
                       </div>
                     </nav>
                   </div>

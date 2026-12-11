@@ -68,7 +68,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const rehypePrettyCodeOptions = {
-  theme: "github-dark",
+  // github-dark-default: its comments (#8B949E) meet 4.5:1 on the black page;
+  // github-dark's #6A737D measured 4.36:1.
+  theme: "github-dark-default",
   keepBackground: false,
 }
 

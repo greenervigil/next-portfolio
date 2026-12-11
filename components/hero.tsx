@@ -55,14 +55,6 @@ export function Hero() {
 
   return (
     <>
-      {/* Skip to main content link */}
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-cyan-400 text-black px-4 py-2 rounded z-50 font-orbitron"
-      >
-        Skip to main content
-      </a>
-
       <section
         id="home"
         className="min-h-screen flex items-center justify-center relative overflow-hidden"
@@ -119,7 +111,7 @@ export function Hero() {
             </div>
 
             {/* Main Content */}
-            <header className="space-y-6" id="main-content">
+            <header className="space-y-6">
               <div className="relative">
                 <ProjectedTitle
                   text={glitchText}
@@ -154,54 +146,57 @@ export function Hero() {
               aria-label="Social links and contact"
               className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8"
             >
-              <Link
-                href="https://www.linkedin.com/in/danieljvigil/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit Daniel's LinkedIn profile (opens in new tab)"
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 text-black font-orbitron tracking-wider border border-cyan-400 shadow-lg shadow-cyan-400/25 hover:shadow-cyan-400/50 transition-all duration-300 group focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-black"
+                asChild
               >
-                <Button
-                  size="lg"
-                  className="bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 text-black font-orbitron tracking-wider border border-cyan-400 shadow-lg shadow-cyan-400/25 hover:shadow-cyan-400/50 transition-all duration-300 group focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-black"
+                <Link
+                  href="https://www.linkedin.com/in/danieljvigil/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit Daniel's LinkedIn profile (opens in new tab)"
                 >
                   <Linkedin
                     className={`mr-2 h-4 w-4 ${!prefersReducedMotion ? "group-hover:animate-pulse" : ""}`}
                     aria-hidden="true"
                   />
                   LINKEDIN
-                </Button>
-              </Link>
-              <Link
-                href="https://github.com/greenervigil"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit Daniel's GitHub profile (opens in new tab)"
+                </Link>
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                className="border-orange-400 text-orange-400 hover:bg-orange-400/10 font-orbitron tracking-wider shadow-lg shadow-orange-400/25 hover:shadow-orange-400/50 transition-all duration-300 group focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 focus:ring-offset-black bg-transparent"
+                asChild
               >
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="border-orange-400 text-orange-400 hover:bg-orange-400/10 font-orbitron tracking-wider shadow-lg shadow-orange-400/25 hover:shadow-orange-400/50 transition-all duration-300 group focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 focus:ring-offset-black bg-transparent"
+                <Link
+                  href="https://github.com/greenervigil"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit Daniel's GitHub profile (opens in new tab)"
                 >
                   <Github
                     className={`mr-2 h-4 w-4 ${!prefersReducedMotion ? "group-hover:animate-pulse" : ""}`}
                     aria-hidden="true"
                   />
                   GITHUB
-                </Button>
-              </Link>
-              <Link href="/contact" scroll={true} aria-label="Go to contact section">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 font-orbitron tracking-wider shadow-lg shadow-cyan-400/25 hover:shadow-cyan-400/50 transition-all duration-300 group focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-black bg-transparent"
-                >
+                </Link>
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                className="border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 font-orbitron tracking-wider shadow-lg shadow-cyan-400/25 hover:shadow-cyan-400/50 transition-all duration-300 group focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-black bg-transparent"
+                asChild
+              >
+                <Link href="/contact" scroll={true}>
                   <Mail
                     className={`mr-2 h-4 w-4 ${!prefersReducedMotion ? "group-hover:animate-pulse" : ""}`}
                     aria-hidden="true"
                   />
                   CONTACT ME
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </nav>
 
             {/* Scroll indicator */}
