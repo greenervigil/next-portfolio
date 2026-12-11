@@ -527,8 +527,8 @@ const projects: ProjectType[] = [
     challenges: ["Ensuring accessibility compliance", "Maintaining consistent design language", "Optimizing performance for large-scale applications"],
     achievements: [],
     links: {
-      demo: "https://proteus-ui-storybook-ten.vercel.app/",
-      live: "https://proteus-ui-docs.vercel.app"
+      demo: "https://proteus.thegreenfield.dev/storybook/",
+      live: "https://proteus.thegreenfield.dev"
     },
   }
 ]
