@@ -94,7 +94,8 @@ export default function RootLayout({
             <GridBackground />
             <LightSweep />
             <Navigation />
-            {children}
+            {/* The skip link in Navigation targets this. Every page renders its own <main>. */}
+            <div id="main-content">{children}</div>
             <Footer />
           </StateProvider>
         </ThemeProvider>

@@ -92,34 +92,36 @@ export function Footer() {
                 CONNECT
               </h3>
               <div className="flex space-x-2" role="group" aria-label="Social media links">
-                <Link
-                  href="https://github.com/greenervigil"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit Daniel's GitHub profile (opens in new tab)"
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-cyan-400 hover:text-orange-400 hover:bg-cyan-400/10 transition-all duration-300 focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-black"
+                  asChild
                 >
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-cyan-400 hover:text-orange-400 hover:bg-cyan-400/10 transition-all duration-300 focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-black"
+                  <Link
+                    href="https://github.com/greenervigil"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit Daniel's GitHub profile (opens in new tab)"
                   >
-                    <Github className="h-4 w-4" />
-                  </Button>
-                </Link>
-                <Link
-                  href="https://www.linkedin.com/in/danieljvigil/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit Daniel's LinkedIn profile (opens in new tab)"
+                    <Github className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-cyan-400 hover:text-orange-400 hover:bg-cyan-400/10 transition-all duration-300 focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-black"
+                  asChild
                 >
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-cyan-400 hover:text-orange-400 hover:bg-cyan-400/10 transition-all duration-300 focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-black"
+                  <Link
+                    href="https://www.linkedin.com/in/danieljvigil/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit Daniel's LinkedIn profile (opens in new tab)"
                   >
-                    <Linkedin className="h-4 w-4" />
-                  </Button>
-                </Link>
+                    <Linkedin className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </Button>
                 <Button
                   variant="ghost"
                   size="icon"
@@ -127,7 +129,7 @@ export function Footer() {
                   aria-label="Send email to Daniel"
                   onClick={() => (window.location.href = "mailto:daniel_greenervigil@icloud.com")}
                 >
-                  <Mail className="h-4 w-4" />
+                  <Mail className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </div>
             </div>

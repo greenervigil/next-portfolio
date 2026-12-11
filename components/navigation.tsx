@@ -88,7 +88,7 @@ export function Navigation() {
             <Link
               href="/"
               className="flex items-center space-x-2 group focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-black rounded-md p-1"
-              aria-label="Daniel Greener-Vigil - Home"
+              aria-label="DJGV, Daniel Greener-Vigil home"
             >
               <div className="relative">
                 <Zap
