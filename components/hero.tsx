@@ -64,7 +64,7 @@ export function Hero() {
             className="absolute top-20 left-20 w-32 h-32 border border-cyan-400/20 transform rotate-45 motion-safe:animate-pulse"
           />
           <div
-            className="absolute bottom-20 right-20 w-24 h-24 border border-orange-400/20 transform rotate-12 motion-safe:animate-pulse delay-1000"
+            className="absolute bottom-20 right-20 w-24 h-24 border border-orange-400/20 transform rotate-12 motion-safe:animate-pulse motion-safe:delay-1000"
           />
 
           {/* Circuit lines */}
@@ -72,7 +72,7 @@ export function Hero() {
             className="absolute top-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent motion-safe:animate-pulse"
           />
           <div
-            className="absolute bottom-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-orange-400/50 to-transparent motion-safe:animate-pulse delay-500"
+            className="absolute bottom-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-orange-400/50 to-transparent motion-safe:animate-pulse motion-safe:delay-500"
           />
         </div>
 
