@@ -272,13 +272,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           >
             <div className="flex items-center space-x-2 sm:space-x-3">
               <div className="flex space-x-1 sm:space-x-2" aria-hidden="true">
-                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-red-500 rounded-full animate-pulse" />
+                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-red-500 rounded-full motion-safe:animate-pulse" />
                 <div
-                  className="w-2 h-2 sm:w-3 sm:h-3 bg-yellow-500 rounded-full animate-pulse"
+                  className="w-2 h-2 sm:w-3 sm:h-3 bg-yellow-500 rounded-full motion-safe:animate-pulse"
                   style={{ animationDelay: "0.5s" }}
                 />
                 <div
-                  className="w-2 h-2 sm:w-3 sm:h-3 bg-green-500 rounded-full animate-pulse"
+                  className="w-2 h-2 sm:w-3 sm:h-3 bg-green-500 rounded-full motion-safe:animate-pulse"
                   style={{ animationDelay: "1s" }}
                 />
               </div>
@@ -317,7 +317,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <span className="text-cyan-100 font-mono" aria-live="polite" aria-label="Terminal command">
                   {typedCommand}
                   {showCursor && (
-                    <span className="animate-pulse" aria-hidden="true">
+                    <span className="motion-safe:animate-pulse" aria-hidden="true">
                       █
                     </span>
                   )}
@@ -347,7 +347,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   <div className="mt-1">
                     <span>Loading project data...</span>
                     {!showContent && (
-                      <span className="animate-pulse ml-1" aria-hidden="true">
+                      <span className="motion-safe:animate-pulse ml-1" aria-hidden="true">
                         █
                       </span>
                     )}

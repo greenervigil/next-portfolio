@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState, useTransition, useEffect } from "react"
+import { useState, useTransition } from "react"
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -31,6 +31,7 @@ import { Label } from "@/components/ui/label"
 import Link from "next/link"
 import { GreenfieldLink } from "@/components/greenfield-link"
 import { state } from "@/context/state"
+import { useMediaQuery } from "@/hooks/use-media-query"
 
 const PAGE_TITLE = "CONTACT.EXE"
 const contentRevealStyle = { animationDelay: `${getTitleRevealDuration(PAGE_TITLE)}ms` }
@@ -50,25 +51,7 @@ export function Contact() {
   })
   const [websiteType, setWebsiteType] = useState<string>("")
   const [pages, setPages] = useState<string>("")
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
-
-      // Initialize in a microtask to avoid synchronous setState in render phase
-      Promise.resolve().then(() => {
-        setPrefersReducedMotion(mediaQuery.matches)
-      })
-
-      const handleChange = (e: MediaQueryListEvent) => {
-        setPrefersReducedMotion(e.matches)
-      }
-
-      mediaQuery.addEventListener("change", handleChange)
-      return () => mediaQuery.removeEventListener("change", handleChange)
-    }
-  }, [])
+  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()

@@ -5,53 +5,34 @@ import { Button } from "@/components/ui/button"
 import { ArrowDown, Github, Linkedin, Mail } from "lucide-react"
 import Link from "next/link"
 import { ProjectedTitle } from "@/components/projected-title"
+import { useMediaQuery } from "@/hooks/use-media-query"
 
 export function Hero() {
   const [mounted, setMounted] = useState(true)
   const [glitchText, setGlitchText] = useState("Daniel Greener-Vigil")
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
-    if (typeof window !== "undefined") {
-      return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    }
-    return false
-  })
+  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
   const [particles, setParticles] = useState<Array<{ left: number; top: number; delay: number; duration: number }>>([])
 
   useEffect(() => {
-    // Check for reduced motion preference
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
+    if (prefersReducedMotion) return
 
-    const handleChange = (e: MediaQueryListEvent) => {
-      setPrefersReducedMotion(e.matches)
-    }
+    const glitchChars = "!@#$%^&*()_+-=[]{}|;:,.<>?"
+    const originalText = "Daniel Greener-Vigil"
 
-    mediaQuery.addEventListener("change", handleChange)
+    const glitchInterval = setInterval(() => {
+      let glitched = originalText
+      for (let i = 0; i < 3; i++) {
+        const randomIndex = Math.floor(Math.random() * originalText.length)
+        const randomChar = glitchChars[Math.floor(Math.random() * glitchChars.length)]
+        glitched = glitched.substring(0, randomIndex) + randomChar + glitched.substring(randomIndex + 1)
+      }
+      setGlitchText(glitched)
 
-    // Glitch effect for name (only if motion is not reduced)
-    let glitchInterval: NodeJS.Timeout | null = null
+      setTimeout(() => setGlitchText(originalText), 100)
+    }, 3000)
 
-    if (!mediaQuery.matches) {
-      const glitchChars = "!@#$%^&*()_+-=[]{}|;:,.<>?"
-      const originalText = "Daniel Greener-Vigil"
-
-      glitchInterval = setInterval(() => {
-        let glitched = originalText
-        for (let i = 0; i < 3; i++) {
-          const randomIndex = Math.floor(Math.random() * originalText.length)
-          const randomChar = glitchChars[Math.floor(Math.random() * glitchChars.length)]
-          glitched = glitched.substring(0, randomIndex) + randomChar + glitched.substring(randomIndex + 1)
-        }
-        setGlitchText(glitched)
-
-        setTimeout(() => setGlitchText(originalText), 100)
-      }, 3000)
-    }
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleChange)
-      if (glitchInterval) clearInterval(glitchInterval)
-    }
-  }, [])
+    return () => clearInterval(glitchInterval)
+  }, [prefersReducedMotion])
 
   return (
     <>
@@ -80,18 +61,18 @@ export function Hero() {
 
           {/* Hexagonal patterns */}
           <div
-            className={`absolute top-20 left-20 w-32 h-32 border border-cyan-400/20 transform rotate-45 ${!prefersReducedMotion ? "animate-pulse" : ""}`}
+            className="absolute top-20 left-20 w-32 h-32 border border-cyan-400/20 transform rotate-45 motion-safe:animate-pulse"
           />
           <div
-            className={`absolute bottom-20 right-20 w-24 h-24 border border-orange-400/20 transform rotate-12 ${!prefersReducedMotion ? "animate-pulse delay-1000" : ""}`}
+            className="absolute bottom-20 right-20 w-24 h-24 border border-orange-400/20 transform rotate-12 motion-safe:animate-pulse motion-safe:delay-1000"
           />
 
           {/* Circuit lines */}
           <div
-            className={`absolute top-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent ${!prefersReducedMotion ? "animate-pulse" : ""}`}
+            className="absolute top-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent motion-safe:animate-pulse"
           />
           <div
-            className={`absolute bottom-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-orange-400/50 to-transparent ${!prefersReducedMotion ? "animate-pulse delay-500" : ""}`}
+            className="absolute bottom-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-orange-400/50 to-transparent motion-safe:animate-pulse motion-safe:delay-500"
           />
         </div>
 
@@ -104,7 +85,7 @@ export function Hero() {
               aria-label="System status indicator"
             >
               <div
-                className={`w-2 h-2 bg-green-400 rounded-full ${!prefersReducedMotion ? "animate-pulse" : ""}`}
+                className="w-2 h-2 bg-green-400 rounded-full motion-safe:animate-pulse"
                 aria-hidden="true"
               />
               <span className="text-cyan-400 font-orbitron text-sm tracking-wider">SYSTEM ONLINE</span>
@@ -120,7 +101,7 @@ export function Hero() {
                   className="block text-4xl sm:text-6xl lg:text-7xl font-orbitron font-bold tracking-tight text-cyan-400"
                 />
                 <div
-                  className={`absolute inset-0 bg-cyan-400 blur-2xl opacity-20 ${!prefersReducedMotion ? "animate-pulse" : ""}`}
+                  className="absolute inset-0 bg-cyan-400 blur-2xl opacity-20 motion-safe:animate-pulse"
                   aria-hidden="true"
                 />
               </div>
@@ -158,7 +139,7 @@ export function Hero() {
                   aria-label="Visit Daniel's LinkedIn profile (opens in new tab)"
                 >
                   <Linkedin
-                    className={`mr-2 h-4 w-4 ${!prefersReducedMotion ? "group-hover:animate-pulse" : ""}`}
+                    className="mr-2 h-4 w-4 motion-safe:group-hover:animate-pulse"
                     aria-hidden="true"
                   />
                   LINKEDIN
@@ -177,7 +158,7 @@ export function Hero() {
                   aria-label="Visit Daniel's GitHub profile (opens in new tab)"
                 >
                   <Github
-                    className={`mr-2 h-4 w-4 ${!prefersReducedMotion ? "group-hover:animate-pulse" : ""}`}
+                    className="mr-2 h-4 w-4 motion-safe:group-hover:animate-pulse"
                     aria-hidden="true"
                   />
                   GITHUB
@@ -191,7 +172,7 @@ export function Hero() {
               >
                 <Link href="/contact" scroll={true}>
                   <Mail
-                    className={`mr-2 h-4 w-4 ${!prefersReducedMotion ? "group-hover:animate-pulse" : ""}`}
+                    className="mr-2 h-4 w-4 motion-safe:group-hover:animate-pulse"
                     aria-hidden="true"
                   />
                   CONTACT ME
@@ -205,11 +186,11 @@ export function Hero() {
                 <span className="text-cyan-400 font-orbitron text-sm tracking-wider">SCROLL TO EXPLORE</span>
                 <div className="relative">
                   <ArrowDown
-                    className={`h-6 w-6 text-cyan-400 ${!prefersReducedMotion ? "animate-bounce" : ""}`}
+                    className="h-6 w-6 text-cyan-400 motion-safe:animate-bounce"
                     aria-hidden="true"
                   />
                   <div
-                    className={`absolute inset-0 bg-cyan-400 blur-md opacity-50 ${!prefersReducedMotion ? "animate-pulse" : ""}`}
+                    className="absolute inset-0 bg-cyan-400 blur-md opacity-50 motion-safe:animate-pulse"
                     aria-hidden="true"
                   />
                 </div>
