@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { Github, Linkedin, Mail, Zap } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { GreenfieldLink } from "@/components/greenfield-link"
+import { StudioLink } from "@/components/studio-link"
 import { state } from "@/context/state"
 
 export function Footer() {
@@ -26,8 +26,8 @@ export function Footer() {
                 the digital frontier.
               </p>
               <p className="text-cyan-100 font-inter text-sm pl-4">
-                Founder of <GreenfieldLink href={state.greenfield.url}>{state.greenfield.name}</GreenfieldLink>.{" "}
-                <GreenfieldLink href={state.greenfield.engineeringUrl}>Hire me by the month</GreenfieldLink>
+                Founder of <StudioLink href={state.studio.url}>{state.studio.name}</StudioLink>.{" "}
+                <StudioLink href={state.studio.engineeringUrl}>Hire me by the month</StudioLink>
               </p>
             </div>
           </section>

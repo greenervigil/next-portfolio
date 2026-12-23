@@ -5,8 +5,8 @@ export type UserType = {
   name: string;
   title: string;
   aboutText: string;
-  /** GreenField Dev, the studio Daniel runs: the one place its name and links live. */
-  greenfield: {
+  /** GreenerVigil Development, the studio Daniel runs: the one place its name and links live. */
+  studio: {
     name: string;
     url: string;
     engineeringUrl: string;

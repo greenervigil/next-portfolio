@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Contact | Daniel Greener-Vigil - Software Engineer",
   description:
-    "Get in touch with Daniel Greener-Vigil about mentorship, technical leadership or a conversation. Engineering engagements run through GreenField Dev, by the month.",
+    "Get in touch with Daniel Greener-Vigil about mentorship, technical leadership or a conversation. Engineering engagements run through GreenerVigil Development, by the month.",
   alternates: {
     canonical: "/contact",
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: `${SITE_URL}/contact`,
     title: "Contact | Daniel Greener-Vigil - Software Engineer",
-    description: "Get in touch with Daniel about mentorship, technical leadership or engineering engagements through GreenField Dev.",
+    description: "Get in touch with Daniel about mentorship, technical leadership or engineering engagements through GreenerVigil Development.",
     siteName: "Daniel Greener-Vigil Portfolio",
     images: [
       {

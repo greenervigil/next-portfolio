@@ -29,7 +29,7 @@ import { checkForSpam } from "@/lib/spam-detection"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 import Link from "next/link"
-import { GreenfieldLink } from "@/components/greenfield-link"
+import { StudioLink } from "@/components/studio-link"
 import { state } from "@/context/state"
 import { useMediaQuery } from "@/hooks/use-media-query"
 
@@ -200,8 +200,8 @@ export function Contact() {
                     always open to meaningful conversations.`}
                   </p>
                   <p className="text-cyan-100 font-inter mb-4 sm:mb-6 pl-3 sm:pl-4 text-sm sm:text-base">
-                    Need an engineer for ongoing work? I take engagements through {state.greenfield.name}:{" "}
-                    <GreenfieldLink href={state.greenfield.engineeringUrl}>see monthly plans and prices</GreenfieldLink>
+                    Need an engineer for ongoing work? I take engagements through {state.studio.name}:{" "}
+                    <StudioLink href={state.studio.engineeringUrl}>see monthly plans and prices</StudioLink>
                     .
                   </p>
 
