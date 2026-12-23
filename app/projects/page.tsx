@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Projects } from "@/components/projects"
 import { state } from "@/context/state"
+import { SITE_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Portfolio Projects | Daniel Greener-Vigil - Software Engineer",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://greenervigil.dev/projects",
+    url: `${SITE_URL}/projects`,
     title: "Portfolio Projects | Daniel Greener-Vigil - Software Engineer",
     description:
       "Explore Daniel's portfolio of innovative software projects including web applications and full-stack solutions.",
@@ -53,20 +54,20 @@ const structuredData = {
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://greenervigil.dev/#person",
+        "@id": `${SITE_URL}/#person`,
         name: "Daniel Greener-Vigil",
         jobTitle: "Software Engineer",
-        url: "https://greenervigil.dev",
+        url: SITE_URL,
         sameAs: ["https://github.com/greenervigil", "https://www.linkedin.com/in/danieljvigil/"],
         knowsAbout: ["JavaScript", "TypeScript", "React", "Node.js", "Full-Stack Development", "Web Development"],
       },
       ...state.projects.map((project) => ({
         "@type": "CreativeWork",
-        "@id": `https://greenervigil.dev/projects#${slugify(project.shortTitle)}`,
+        "@id": `${SITE_URL}/projects#${slugify(project.shortTitle)}`,
         name: project.title,
         description: project.detailedDescription,
         creator: {
-          "@id": "https://greenervigil.dev/#person",
+          "@id": `${SITE_URL}/#person`,
         },
         programmingLanguage: ["TypeScript"],
         keywords: project.technologies,
@@ -74,11 +75,11 @@ const structuredData = {
       })),
       {
         "@type": "WebPage",
-        "@id": "https://greenervigil.dev/projects",
+        "@id": `${SITE_URL}/projects`,
         name: "Portfolio Projects | Daniel Greener-Vigil",
         description: "Explore Daniel Greener-Vigil's portfolio of innovative software projects",
         mainEntity: {
-          "@id": "https://greenervigil.dev/#person",
+          "@id": `${SITE_URL}/#person`,
         },
       },
     ],

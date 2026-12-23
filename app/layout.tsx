@@ -8,6 +8,7 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { GridBackground } from "@/components/grid-background"
 import { LightSweep } from "@/components/light-sweep"
+import { SITE_URL } from "@/lib/site"
 
 const orbitron = Orbitron({
   subsets: ["latin"],
@@ -22,14 +23,14 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://greenervigil.dev"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Daniel Greener-Vigil - Software Engineer & Tech Lead",
     template: "%s | Daniel Greener-Vigil",
   },
   description:
     "Portfolio of Daniel Greener-Vigil, an experienced Software Engineer, Tech Lead, and Mentor with 10+ years of experience in full-stack development, React, Node.js, and modern web technologies.",
-  authors: [{ name: "Daniel Greener-Vigil", url: "https://greenervigil.dev" }],
+  authors: [{ name: "Daniel Greener-Vigil", url: SITE_URL }],
   creator: "Daniel Greener-Vigil",
   publisher: "Daniel Greener-Vigil",
   formatDetection: {
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://greenervigil.dev",
+    url: SITE_URL,
     title: "Daniel Greener-Vigil - Software Engineer & Tech Lead",
     description:
       "Portfolio of Daniel Greener-Vigil, an experienced Software Engineer, Tech Lead, and Mentor with 10+ years of experience in full-stack development.",

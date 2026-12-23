@@ -3,13 +3,14 @@ import { Hero } from "@/components/hero"
 import { About } from "@/components/about"
 import { Skills } from "@/components/skills"
 import { state } from "@/context/state"
+import { SITE_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Daniel Greener-Vigil | Software Engineer & Full-Stack Developer",
   description:
     "Experienced software engineer specializing in React, Node.js, and modern web technologies. Building innovative solutions with 10+ years of experience in full-stack development.",
  alternates: {
-    canonical: "https://greenervigil.dev",
+    canonical: SITE_URL,
   },
   authors: [{ name: "Daniel Greener-Vigil" }],
   creator: "Daniel Greener-Vigil",
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://greenervigil.dev",
+    url: SITE_URL,
     title: "Daniel Greener-Vigil | Software Engineer & Full-Stack Developer",
     description:
       "Experienced software engineer specializing in React, Node.js, and modern web technologies. Building innovative solutions with 10+ years of experience.",
@@ -56,7 +57,7 @@ const structuredData = {
   name: "Daniel Greener-Vigil",
   jobTitle: "Software Engineer",
   description: "Experienced software engineer specializing in React, Node.js, and modern web technologies",
-  url: "https://greenervigil.dev",
+  url: SITE_URL,
   sameAs: [
     "https://www.linkedin.com/in/danieljvigil/",
     "https://github.com/greenervigil",
