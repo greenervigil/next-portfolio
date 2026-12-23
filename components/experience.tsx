@@ -4,6 +4,7 @@ import { GlassPanel } from "@/components/glass-panel"
 import { ProjectedTitle, getTitleRevealDuration } from "@/components/projected-title"
 import { Briefcase, Calendar, Zap, ChevronRight } from "lucide-react"
 import { Metadata } from "next"
+import { SITE_URL } from "@/lib/site"
 
 const PAGE_TITLE = "EXPERIENCE.DAT"
 const contentRevealStyle = { animationDelay: `${getTitleRevealDuration(PAGE_TITLE)}ms` }
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://greenervigil.dev/experience",
+    url: `${SITE_URL}/experience`,
     title: "Work Experience | Daniel Greener-Vigil - Software Engineer",
     description:
       "Explore Daniel's professional journey as a software engineer with 10+ years of experience in full-stack development.",

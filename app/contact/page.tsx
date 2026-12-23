@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Testimonials } from "@/components/testimonials"
 import { Contact } from "@/components/contact"
 import { state } from "@/context/state"
+import { SITE_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Contact | Daniel Greener-Vigil - Software Engineer",
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://greenervigil.dev/contact",
+    url: `${SITE_URL}/contact`,
     title: "Contact | Daniel Greener-Vigil - Software Engineer",
     description: "Get in touch with Daniel about mentorship, technical leadership or engineering engagements through GreenField Dev.",
     siteName: "Daniel Greener-Vigil Portfolio",
@@ -46,33 +47,33 @@ const structuredData = {
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://greenervigil.dev/#person",
+        "@id": `${SITE_URL}/#person`,
         name: "Daniel Greener-Vigil",
         jobTitle: "Software Engineer",
         email: "daniel_greenervigil@icloud.com",
-        url: "https://greenervigil.dev",
+        url: SITE_URL,
         sameAs: ["https://github.com/greenervigil", "https://www.linkedin.com/in/danieljvigil/"],
       },
       {
         "@type": "ProfessionalService",
-        "@id": "https://greenervigil.dev/#service",
+        "@id": `${SITE_URL}/#service`,
         name: "Software Development Services",
         description: "Full-stack web development, consulting, and mentorship services",
         serviceType: "Software Development",
         provider: {
-          "@id": "https://greenervigil.dev/#person",
+          "@id": `${SITE_URL}/#person`,
         },
         areaServed: "Worldwide",
         availableChannel: {
           "@type": "ServiceChannel",
-          serviceUrl: "https://greenervigil.dev/contact",
+          serviceUrl: `${SITE_URL}/contact`,
         },
       },
       ...state.testimonials.map((testimonial, index) => ({
         "@type": "Review",
-        "@id": `https://greenervigil.dev/#review${index + 1}`,
+        "@id": `${SITE_URL}/#review${index + 1}`,
         itemReviewed: {
-          "@id": "https://greenervigil.dev/#service",
+          "@id": `${SITE_URL}/#service`,
         },
         reviewRating: {
           "@type": "Rating",

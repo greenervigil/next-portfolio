@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Experience } from "@/components/experience"
 import { state } from "@/context/state"
+import { SITE_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Work Experience | Daniel Greener-Vigil - Software Engineer",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://greenervigil.dev/experience",
+    url: `${SITE_URL}/experience`,
     title: "Work Experience | Daniel Greener-Vigil - Software Engineer",
     description:
       "Explore Daniel's professional journey as a software engineer with 10+ years of experience in full-stack development.",

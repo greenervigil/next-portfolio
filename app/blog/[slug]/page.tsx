@@ -13,6 +13,7 @@ import { ProjectedTitle, getTitleRevealDuration } from "@/components/projected-t
 import { PILLAR_LABELS } from "@/types/blog-type"
 import { GreenfieldLink } from "@/components/greenfield-link"
 import { state } from "@/context/state"
+import { SITE_URL } from "@/lib/site"
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }))
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: "article",
       locale: "en_US",
-      url: `https://greenervigil.dev/blog/${post.slug}`,
+      url: `${SITE_URL}/blog/${post.slug}`,
       title: post.title,
       description: post.description,
       siteName: "Daniel Greener-Vigil Portfolio",
@@ -94,40 +95,40 @@ export default async function BlogPostPage({ params }: Props) {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "@id": `https://greenervigil.dev/blog/${post.slug}`,
+    "@id": `${SITE_URL}/blog/${post.slug}`,
     headline: post.title,
     description: post.description,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
-    url: `https://greenervigil.dev/blog/${post.slug}`,
+    url: `${SITE_URL}/blog/${post.slug}`,
     keywords: post.tags.join(", "),
     author: {
       "@type": "Person",
-      "@id": "https://greenervigil.dev/#person",
+      "@id": `${SITE_URL}/#person`,
       name: "Daniel Greener-Vigil",
-      url: "https://greenervigil.dev",
+      url: SITE_URL,
     },
     publisher: {
       "@type": "Person",
-      "@id": "https://greenervigil.dev/#person",
+      "@id": `${SITE_URL}/#person`,
       name: "Daniel Greener-Vigil",
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://greenervigil.dev/blog/${post.slug}`,
+      "@id": `${SITE_URL}/blog/${post.slug}`,
     },
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://greenervigil.dev" },
-        { "@type": "ListItem", position: 2, name: "Blog", item: "https://greenervigil.dev/blog" },
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
         {
           "@type": "ListItem",
           position: 3,
           name: pillarLabel,
-          item: `https://greenervigil.dev/blog/category/${post.pillar}`,
+          item: `${SITE_URL}/blog/category/${post.pillar}`,
         },
-        { "@type": "ListItem", position: 4, name: post.title, item: `https://greenervigil.dev/blog/${post.slug}` },
+        { "@type": "ListItem", position: 4, name: post.title, item: `${SITE_URL}/blog/${post.slug}` },
       ],
     },
   }

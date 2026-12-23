@@ -4,6 +4,7 @@ import { getAllPosts } from "@/lib/blog"
 import { PostCard } from "@/components/blog/post-card"
 import { PillarNav } from "@/components/blog/pillar-nav"
 import { ProjectedTitle, getTitleRevealDuration } from "@/components/projected-title"
+import { SITE_URL } from "@/lib/site"
 
 const PAGE_TITLE = "BLOG.LOG"
 const contentRevealStyle = { animationDelay: `${getTitleRevealDuration(PAGE_TITLE)}ms` }
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://greenervigil.dev/blog",
+    url: `${SITE_URL}/blog`,
     title: "Blog | Daniel Greener-Vigil",
     description:
       "Computer science concepts, interview problem walkthroughs, and software architecture, written by Daniel Greener-Vigil.",
@@ -47,14 +48,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Blog",
-  "@id": "https://greenervigil.dev/blog",
+  "@id": `${SITE_URL}/blog`,
   name: "Daniel Greener-Vigil Blog",
   description:
     "Computer science concepts, interview problem walkthroughs, and software architecture, written by Daniel Greener-Vigil.",
-  url: "https://greenervigil.dev/blog",
+  url: `${SITE_URL}/blog`,
   author: {
     "@type": "Person",
-    "@id": "https://greenervigil.dev/#person",
+    "@id": `${SITE_URL}/#person`,
     name: "Daniel Greener-Vigil",
   },
 }

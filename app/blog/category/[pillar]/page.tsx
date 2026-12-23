@@ -7,6 +7,7 @@ import { PostCard } from "@/components/blog/post-card"
 import { PillarNav } from "@/components/blog/pillar-nav"
 import { ProjectedTitle, getTitleRevealDuration } from "@/components/projected-title"
 import { BLOG_PILLARS, PILLAR_DESCRIPTIONS, PILLAR_LABELS, type BlogPillar } from "@/types/blog-type"
+import { SITE_URL } from "@/lib/site"
 
 export function generateStaticParams() {
   return BLOG_PILLARS.map((pillar) => ({ pillar }))
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: "en_US",
-      url: `https://greenervigil.dev/blog/category/${pillar}`,
+      url: `${SITE_URL}/blog/category/${pillar}`,
       title: `${label} | Daniel Greener-Vigil Blog`,
       description,
       siteName: "Daniel Greener-Vigil Portfolio",
@@ -73,16 +74,16 @@ export default async function CategoryPage({ params }: Props) {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "@id": `https://greenervigil.dev/blog/category/${pillar}`,
+    "@id": `${SITE_URL}/blog/category/${pillar}`,
     name: `${label} | Daniel Greener-Vigil Blog`,
     description: PILLAR_DESCRIPTIONS[pillar],
-    url: `https://greenervigil.dev/blog/category/${pillar}`,
+    url: `${SITE_URL}/blog/category/${pillar}`,
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://greenervigil.dev" },
-        { "@type": "ListItem", position: 2, name: "Blog", item: "https://greenervigil.dev/blog" },
-        { "@type": "ListItem", position: 3, name: label, item: `https://greenervigil.dev/blog/category/${pillar}` },
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+        { "@type": "ListItem", position: 3, name: label, item: `${SITE_URL}/blog/category/${pillar}` },
       ],
     },
   }
