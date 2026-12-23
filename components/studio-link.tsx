@@ -1,8 +1,8 @@
 import type { ReactNode } from "react"
 import { ArrowUpRight } from "lucide-react"
 
-/** A link to GreenField Dev's site: marked as off-site visually (arrow) and for screen readers. */
-export function GreenfieldLink({ href, children }: { href: string; children: ReactNode }) {
+/** A link to GreenerVigil Development's site: marked as off-site visually (arrow) and for screen readers. */
+export function StudioLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
       href={href}
@@ -10,7 +10,7 @@ export function GreenfieldLink({ href, children }: { href: string; children: Rea
     >
       {children}
       <ArrowUpRight className="h-3.5 w-3.5 self-center" aria-hidden="true" />
-      <span className="sr-only"> (on the GreenField Dev website)</span>
+      <span className="sr-only"> (on the GreenerVigil Development website)</span>
     </a>
   )
 }

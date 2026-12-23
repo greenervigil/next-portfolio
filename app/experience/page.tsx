@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Work Experience | Daniel Greener-Vigil - Software Engineer",
   description:
-    "Explore Daniel Greener-Vigil's professional journey as a software engineer, from CTS to Fusion Medical Staffing and GreenField Dev. 10+ years of full-stack development experience.",
+    "Explore Daniel Greener-Vigil's professional journey as a software engineer, from CTS to Fusion Medical Staffing and GreenerVigil Development. 10+ years of full-stack development experience.",
   alternates: {
     canonical: "/experience",
   },
@@ -67,8 +67,8 @@ const structuredData = {
         name: "Founder & Lead Developer",
         workLocation: {
           "@type": "Organization",
-          name: state.greenfield.name,
-          url: state.greenfield.url,
+          name: state.studio.name,
+          url: state.studio.url,
         },
         description: "Running a software studio: client projects, engineering as a service and mentorship",
         skills: ["Mentorship", "Full-Stack Development", "Technical Leadership"],

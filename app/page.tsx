@@ -75,8 +75,8 @@ const structuredData = {
   worksFor: [
     {
       "@type": "Organization",
-      name: state.greenfield.name,
-      url: state.greenfield.url,
+      name: state.studio.name,
+      url: state.studio.url,
     },
     {
       "@type": "Organization",

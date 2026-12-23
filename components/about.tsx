@@ -2,7 +2,7 @@ import { CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { GlassPanel } from "@/components/glass-panel"
 import { Users, Code, Lightbulb, Target, Cpu } from "lucide-react"
-import { GreenfieldLink } from "@/components/greenfield-link"
+import { StudioLink } from "@/components/studio-link"
 import { state } from "@/context/state"
 
 export function About() {
@@ -52,10 +52,10 @@ export function About() {
                 </p>
                 <p className="text-cyan-100 leading-relaxed font-inter">
                   <strong className="text-cyan-50">Work with me:</strong> I take on engineering engagements through{" "}
-                  <GreenfieldLink href={state.greenfield.url}>{state.greenfield.name}</GreenfieldLink>
+                  <StudioLink href={state.studio.url}>{state.studio.name}</StudioLink>
                   , the studio I founded. Startups, teams without developers and agencies can reserve my time by the
                   month.{" "}
-                  <GreenfieldLink href={state.greenfield.engineeringUrl}>See engineering as a service</GreenfieldLink>
+                  <StudioLink href={state.studio.engineeringUrl}>See engineering as a service</StudioLink>
                   .
                 </p>
               </div>
@@ -105,8 +105,8 @@ export function About() {
             </section>
           </div>
 
-          {/* GreenField Section */}
-          <section aria-labelledby="greenfield-heading">
+          {/* Studio section */}
+          <section aria-labelledby="studio-heading">
             <GlassPanel
               className="focus-within:ring-2 focus-within:ring-orange-400 focus-within:ring-offset-2 focus-within:ring-offset-black"
               style={{ border: "1px solid rgba(255,122,61,0.4)" }}
@@ -120,16 +120,16 @@ export function About() {
                       aria-hidden="true"
                     />
                     <h2
-                      id="greenfield-heading"
+                      id="studio-heading"
                       className="text-lg sm:text-xl font-orbitron font-bold text-orange-400 tracking-wide sm:tracking-wider px-2 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 focus:ring-offset-black rounded-sm"
                       tabIndex={-1}
                     >
-                      <span className="sr-only">GreenField Dev</span>
+                      <span className="sr-only">GreenerVigil Development</span>
                       <span className="block sm:hidden" aria-hidden="true">
-                        GREENFIELD.SYS
+                        GREENERVIGIL.SYS
                       </span>
                       <span className="hidden sm:block" aria-hidden="true">
-                        GREENFIELD_DEV.SYS
+                        GREENERVIGIL_DEV.SYS
                       </span>
                     </h2>
                     <div
@@ -138,7 +138,7 @@ export function About() {
                     />
                   </header>
                   <p className="text-cyan-100 font-inter max-w-3xl mx-auto text-sm sm:text-base">
-                    Alongside my engineering work, I run GreenField Dev, the studio I founded. It began as a mentorship
+                    Alongside my engineering work, I run GreenerVigil Development, the studio I founded. It began as a mentorship
                     for self-taught developers, focused on project-based skills, Agile, version control and project
                     management. Today it builds and runs software for clients, including engineering by the month, and
                     mentoring is still part of the work.
