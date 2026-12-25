@@ -99,6 +99,7 @@ export const Testimonials = ({ testimonials, autoplay = false }: { testimonials:
               duration: 0.2,
               ease: "easeInOut",
             }}
+            className="motion-reduce:!transform-none motion-reduce:!opacity-100"
           >
             <h3 className="text-2xl font-bold dark:text-white text-black">{testimonials[active].name}</h3>
             <p className="text-sm text-gray-500 dark:text-neutral-400">{testimonials[active].designation}</p>
@@ -121,7 +122,7 @@ export const Testimonials = ({ testimonials, autoplay = false }: { testimonials:
                     ease: "easeInOut",
                     delay: 0.02 * index,
                   }}
-                  className="inline-block"
+                  className="inline-block motion-reduce:!transform-none motion-reduce:!opacity-100 motion-reduce:!filter-none"
                 >
                   {word}&nbsp;
                 </motion.span>
