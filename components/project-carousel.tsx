@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { ProjectCard } from "./project-card"
 import type { ProjectType } from "@/types/project-type"
-import { GLASS_CYAN, GLASS_DIM_2, GLASS_EDGE, GLASS_PANEL } from "@/lib/glass-tokens"
+import { GLASS_CYAN, GLASS_DIM, GLASS_EDGE, GLASS_PANEL } from "@/lib/glass-tokens"
 
 interface ProjectCarouselProps {
   projects: ProjectType[]
@@ -21,7 +21,7 @@ interface ProjectCarouselProps {
 const EDGE = GLASS_EDGE
 const PANEL = GLASS_PANEL
 const CYAN = GLASS_CYAN
-const DIM_2 = GLASS_DIM_2
+const DIM = GLASS_DIM
 
 export function ProjectCarousel({ projects, onOpen, ariaLabel = "Projects" }: ProjectCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -144,7 +144,7 @@ export function ProjectCarousel({ projects, onOpen, ariaLabel = "Projects" }: Pr
         </button>
       </div>
 
-      <div className="flex items-center justify-center gap-[14px] font-mono text-[11px]" style={{ color: DIM_2 }}>
+      <div className="flex items-center justify-center gap-[14px] font-mono text-[11px]" style={{ color: DIM }}>
         <span aria-hidden="true">
           {String(activeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
         </span>
